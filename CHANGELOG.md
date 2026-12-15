@@ -16,3 +16,5 @@ The approved Skill instructions are unchanged. SHA-256 of `deckard/SKILL.md`:
 `d90d34291c9e63878b593fddd0ad92c0e0dc1b04f5c149c90f6bf096bcfd1a79`
 
 The release includes a platform-aware README, MIT license for original content, and pinned optional installer commands. Prior Codex-agent behavioral evidence is retained privately; no behavioral interview was repeated for publication. Installation/distribution checks are separate from workflow execution, and other hosts must not be treated as behaviorally verified merely because files install successfully.
+
+Project-scoped installation and byte/discovery smoke checks passed on Windows for Codex, Claude Code, Cursor, Antigravity, GitHub Copilot, OpenCode, Zed, and Gemini CLI. Actual execution in other hosts remains unverified. The installed global Deckard source was not changed.

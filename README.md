@@ -23,8 +23,7 @@ The documents scale to the project. Planning activities stay separate from proje
 
 Prerequisites: **Node.js 22.20+**, npm/npx, Git, and an installed agent that supports skills. Run the command in the project where you want Deckard available. The optional [Skills CLI 1.11.0](https://github.com/vercel-labs/skills/tree/v1.11.0) installer is pinned; the Skill itself has no runtime dependency, bundled script, service, or API key.
 
-<!-- RELEASE-INSTALL-STATUS -->
-Release preparation: the version-pinned commands below require the `v1.0.0` tag. Published-source installation checks are in progress.
+The commands pin Deckard v1.0.0 and the optional installer. They explicitly select project scope (`-p`) to avoid changing a user-wide installation.
 
 **Codex**
 
@@ -71,8 +70,45 @@ Installation, host discovery, and actual execution are different checks.
 - **Release installation:** results are recorded below after checks against the public repository. An installer listing or successful file copy does not prove native invocation or end-to-end behavior in that host.
 - **Not independently executed:** equivalent Deckard interviews have not been run in Claude Code or other hosts. macOS/Linux and user-wide installation were not exercised for this release.
 
-<!-- RELEASE-INSTALL-RESULTS -->
-Public-source installation verification is pending.
+| Environment | Installer target | Installation / byte checks | Deckard execution |
+| --- | --- | --- | --- |
+| Codex | `codex` | Verified in an isolated Windows project | Prior Codex-agent checks; native invocation not rerun |
+| Claude Code | `claude-code` | Verified in an isolated Windows project | Not independently executed |
+| Cursor | `cursor` | Verified in an isolated Windows project | Not independently executed |
+| Antigravity | `antigravity` | Verified in an isolated Windows project | Not independently executed |
+| GitHub Copilot | `github-copilot` | Verified in an isolated Windows project | Not independently executed |
+| OpenCode | `opencode` | Verified in an isolated Windows project | Not independently executed |
+| Zed | `zed` | Verified in an isolated Windows project | Not independently executed |
+| Gemini CLI | `gemini-cli` | Verified in an isolated Windows project | Not independently executed |
+
+These Windows checks installed the exact approved bytes from the public repository and confirmed installer discovery. They did not start or install any of the agent products. Prior Codex-agent behavioral checks are not a fresh native-host invocation test.
+
+<details>
+<summary>Commands for the other installation-checked environments</summary>
+
+```bash
+# Cursor
+npx --yes skills@1.11.0 add shtessel/deckard@v1.0.0 --skill deckard -p -a cursor --copy -y
+
+# Antigravity
+npx --yes skills@1.11.0 add shtessel/deckard@v1.0.0 --skill deckard -p -a antigravity --copy -y
+
+# GitHub Copilot
+npx --yes skills@1.11.0 add shtessel/deckard@v1.0.0 --skill deckard -p -a github-copilot --copy -y
+
+# OpenCode
+npx --yes skills@1.11.0 add shtessel/deckard@v1.0.0 --skill deckard -p -a opencode --copy -y
+
+# Zed
+npx --yes skills@1.11.0 add shtessel/deckard@v1.0.0 --skill deckard -p -a zed --copy -y
+
+# Gemini CLI
+npx --yes skills@1.11.0 add shtessel/deckard@v1.0.0 --skill deckard -p -a gemini-cli --copy -y
+```
+
+Use the host-appropriate invocation described above; their Deckard execution remains unverified.
+
+</details>
 
 ### Other agent environments
 
